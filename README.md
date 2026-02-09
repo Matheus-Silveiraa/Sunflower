@@ -17,3 +17,10 @@
 - **Banco de Dados:** MySQL (modelagem e gestão de dados dos usuários, progresso, atividades)
 - **Controle de Versão:** Git, GitHub
 - **Ferramentas de Desenvolvimento:** Trello (gestão ágil), Canva (prototipagem)
+
+## Minha Contribuição (Como Desenvolvedor Back-End)
+Fui **responsável pela arquitetura e desenvolvimento das principais funcionalidades do back-end**, incluindo:
+- Modelagem e implementação do banco de dados MySQL.
+- Desenvolvimento da API/scripts em PHP para gerenciar usuários, sessões e dados de progresso.
+- Criação de scripts em Python para processamento e análise de dados dos usuários.
+- Implementação do sistema de geração de relatórios.
