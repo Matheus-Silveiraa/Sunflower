@@ -1,0 +1,188 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fadab0;
+    color: #E9E5DF;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+#container {
+    text-align: center;
+}
+
+#title {
+    font-size: 32px;
+    margin-bottom: 20px;
+    text-align: right;
+    color: #000;
+    margin-top: 200px;
+}
+
+#moves {
+    font-size: 20px;
+    margin-bottom: 10px;
+    margin-left: 65px;
+    color: #000;
+}
+
+#board {
+    width: 900px;
+    display: inline-flex;
+    flex-wrap: wrap-reverse;
+    justify-content: flex-start;
+}
+
+.card {
+    width: calc(25% - 10px);
+    height: 80px;
+    background-color: #e7d467;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 5px;
+    border-radius: 100px;
+    border: 1px solid #000000;
+    cursor: pointer;
+    font-size: 24px;
+    color: #000;
+    text-align: center;
+}
+
+.card.flipped {
+    background-color: #bdab46;
+}
+
+#resetButton {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #4b3d29;
+    border: none;
+    border-radius: 5px;
+    color: #ffffff;
+    font-size: 16px;
+    cursor: pointer;
+    margin-left: 64px;
+}
+
+#bordinha{
+    background-color: whitesmoke;
+    height: 600px;
+    width: 1000px;
+    border: 3px solid #333;
+    border-radius: 25px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.Navbar {
+    font-family: "Nunito", sans-serif;
+    color: white;
+    background-color: blue;
+  }
+  
+  #nome-logo {
+    font-family: "Nunito", sans-serif;
+    color: #4C1908;
+    margin-top: 10px;
+    font-size: 40px;
+    margin-left: 95px;
+    margin-right: 300px;
+    font-weight: none;
+  }
+  
+  /* Estilos da header */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    height: 120px;
+    background-color: whitesmoke;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    margin: 0;
+  }
+
+  
+  li {
+    float: left;
+  }
+  
+  #logo {
+    position: absolute;
+    left: 20px;
+    display: absolute;
+    align-items: center;
+    margin-bottom: 13px;
+  }
+  
+  #logo img {
+    height: 75px;
+    margin-top: 18px;
+    width: 80px;
+  }
+  
+  .user {
+    margin-top: 20px;
+    margin-left: 300px;
+  }
+  
+  header ul {
+    list-style: none;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    margin-left: -45px;
+  }
+  
+  header ul li {
+    margin-right: 20px;
+  }
+  
+  header ul li a {
+    font-family: "Nunito", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-size: 19px;
+    display: block;
+    color: #4C1908;
+    text-align: center;
+    padding: 27px 40px;
+    text-decoration: none;
+  }
+  
+  header ul li img {
+    margin-top: 20px;
+  }
+  
+  header ul .usuario a {
+    margin-left: 20px;
+  }
+  
+  header ul li img.user {
+    height: 40px;
+    margin-top: 20px;
+  }

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <title>Jogo de Caça-Palavras Interativo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fadab0;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            margin-top: 100px;
+        }
+        .wordSearch {
+            margin-right: 20px;
+            user-select: none;
+        }
+        .wordSearch table {
+            border-collapse: collapse;
+            margin: auto;
+        }
+        .wordSearch td {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #000;
+            text-align: center;
+            cursor: pointer;
+        }
+        .highlight {
+            background-color: #eca6e1;
+        }
+        .found {
+            background-color: #FBC63F;
+        }
+        .words {
+            margin-top: 40px;
+            margin-right: 20px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 20px;
+            text-align: left;
+            direction: ltr;
+        }
+        .word {
+            display: block;
+            margin: 5px 0;
+            cursor: pointer;
+        }
+        .found-word {
+            text-decoration: line-through;
+            color: #FBC63F;
+        }
+        .info-box {
+            background-color: #ffffff;
+            width: 30%;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            height: 750px;
+            width: 990px;
+            border: 3px solid #333;
+            margin-top: 50px;    
+            }
+        .info-section {
+            display: flex;
+            justify-content: space-around;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+        .Voltar {
+            background-color: none;
+            color: #4c1908;
+            border: none;
+            cursor: pointer;
+            font-size: 28px;
+            font-family: 'Nunito', sans-serif;
+            text-decoration: none;
+            margin-top: 40px;
+        }
+        .restart-btn-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-left: 20px;
+            margin-top: 200px;
+        }
+        .restart-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #4c1908;
+            color: white;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .restart-btn:hover {
+            background-color: #FF7F50;
+        }
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .Navbar {
+            font-family: "Nunito", sans-serif;
+            color: white;
+            background-color: blue;
+        }
+
+        #nome-logo {
+            font-family: "Nunito", sans-serif;
+            color: #4C1908;
+            margin-top: 10px;
+            font-size: 40px;
+            margin-left: 50px;
+            margin-right: 300px;
+            font-weight: none;
+        }
+
+        /* Estilos da header */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            height: 120px;
+            background-color: whitesmoke;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            margin: 0;
+        }
+
+
+        li {
+            float: left;
+        }
+
+        #logo {
+            position: absolute;
+            left: 20px;
+            display: absolute;
+            align-items: center;
+            margin-bottom: 13px;
+        }
+
+        #logo img {
+            height: 75px;
+            margin-top: 16px;
+            width: 80px;
+        }
+
+        .user {
+            margin-top: 20px;
+            margin-left: 300px;
+        }
+
+        header ul {
+            list-style: none;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            margin-top: 2px;
+        }
+
+        header ul li {
+            margin-right: 20px;
+        }
+
+        header ul li a {
+            font-family: "Nunito", sans-serif;
+            font-optical-sizing: auto;
+            font-style: normal;
+            font-size: 19px;
+            display: block;
+            color: #4C1908;
+            text-align: center;
+            padding: 27px 40px;
+            text-decoration: none;
+        }
+
+        header ul li img {
+            margin-top: 20px;
+        }
+
+        header ul .usuario a {
+            margin-left: 20px;
+        }
+
+        header ul li img.user {
+            height: 40px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-container">
+            <ul>
+                <div class="logo" id="logo">
+                    <img src="imagem/logosunflower.png" class="logo" alt="Logo Sunflower">
+                </div>
+                <li id="nome-logo">Sunfl❀wer</li>
+                <li><a href="/home.php"><strong>Home</strong></a></li>
+                <li><a href="/atividades.php"><strong>Atividades</strong></a></li>
+                <li class="usuario"><a href=""><img src="imagem/chat-icon.png" width="27px"></a></li>
+                <li><img src="imagem/user.png" class="user"></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <section class="info-section">
+            <div class="info-box notificacoes">
+                <div id="container" class="panel">
+                    <div class="container">
+                        <!-- Lista de palavras à esquerda -->
+                        <div class="words" id="wordsList">
+                            <!-- Lista de palavras será gerada pelo JavaScript -->
+                        </div>
+
+                        <!-- Caça-palavras à direita -->
+                        <div class="wordSearch" id="wordSearch">
+                            <table id="puzzleGrid"></table>
+                        </div>
+
+                        <!-- Botão de reiniciar e título à direita -->
+                        <div class="restart-btn-container">
+                            <div class="title">CAÇA PALAVRAS</div>
+                            <button class="restart-btn" onclick="restartGame()">Reiniciar Jogo</button>
+                        </div>
+                    </div>
+
+                    <script>
+                        const gridSize = 16;
+                        const allWords = ["ALEGRIA", "GIRASSOL", "FLOR", "DESENVOLVIMENTO", "ATENCAO", "CORAGEM", "CRIATIVIDADE", "PERSISTENCIA", "VONTADE", "SUNFLOWER", "AUTOESTIMA", "POSITIVIDADE", "HUMILDADE", "DEDICACAO", "SONHOS", "RESILIENCIA"];
+                        
+                        let grid = Array.from({length: gridSize}, () => Array(gridSize).fill(''));
+                        let validWords = [];
+
+                        // Função para aleatorizar um array e selecionar um subconjunto
+                        function getRandomWords(array, count) {
+                            const shuffled = array.sort(() => 0.5 - Math.random());
+                            return shuffled.slice(0, count);
+                        }
+
+                        // Função para preencher células vazias com letras aleatórias
+                        function fillEmptyCells() {
+                            for (let row = 0; row < gridSize; row++) {
+                                for (let col = 0; col < gridSize; col++) {
+                                    if (grid[row][col] === '') {
+                                        grid[row][col] = String.fromCharCode(Math.floor(Math.random() * 26) + 65); // Gera uma letra aleatória entre A-Z
+                                    }
+                                }
+                            }
+                        }
+
+                        // Função para desenhar a grade do caça-palavras
+                        function drawGrid() {
+                            const table = document.getElementById('puzzleGrid');
+                            table.innerHTML = ''; // Limpa a tabela antes de redesenhar
+                            grid.forEach((row, rowIndex) => {
+                                const tr = document.createElement('tr');
+                                row.forEach((cell, cellIndex) => {
+                                    const td = document.createElement('td');
+                                    td.textContent = cell;
+                                    td.dataset.row = rowIndex;
+                                    td.dataset.col = cellIndex;
+                                    tr.appendChild(td);
+                                });
+                                table.appendChild(tr);
+                            });
+                        }
+
+                        // Função para embaralhar e colocar palavras na grade
+                        function shuffleWords() {
+                            validWords.forEach(word => {
+                                let placed = false;
+                                while (!placed) {
+                                    const vertical = Math.random() < 0.5;
+                                    const rowStart = Math.floor(Math.random() * gridSize);
+                                    const colStart = Math.floor(Math.random() * gridSize);
+                                    const stepR = vertical ? 1 : 0;
+                                    const stepC = vertical ? 0 : 1;
+                                    let fits = true;
+
+                                    for (let i = 0; i < word.length; i++) {
+                                        const r = rowStart + i * stepR;
+                                        const c = colStart + i * stepC;
+                                        if (r >= gridSize || c >= gridSize || (grid[r][c] !== '' && grid[r][c] !== word[i])) {
+                                            fits = false;
+                                            break;
+                                        }
+                                    }
+
+                                    if (fits) {
+                                        for (let i = 0; i < word.length; i++) {
+                                            const r = rowStart + i * stepR;
+                                            const c = colStart + i * stepC;
+                                            grid[r][c] = word[i];
+                                        }
+                                        placed = true;
+                                    }
+                                }
+                            });
+                        }
+
+                        // Função para exibir as palavras
+                        function displayWords() {
+                            const wordsDiv = document.getElementById('wordsList');
+                            wordsDiv.innerHTML = ''; // Limpa a lista de palavras
+                            validWords.forEach((word, index) => {
+                                const wordElement = document.createElement('p');
+                                wordElement.textContent = word;
+                                wordElement.id = `word${index}`;
+                                wordElement.className = 'word';
+                                wordsDiv.appendChild(wordElement);
+                            });
+                        }
+
+                        let selectedCells = [];
+
+                        function handleCellSelection() {
+                            document.querySelectorAll('#puzzleGrid td').forEach(cell => {
+                                cell.addEventListener('mousedown', () => {
+                                    selectedCells = [cell];
+                                    cell.classList.add('highlight');
+                                });
+                                cell.addEventListener('mouseenter', () => {
+                                    if (selectedCells.length > 0 && !selectedCells.includes(cell)) {
+                                        selectedCells.push(cell);
+                                        cell.classList.add('highlight');
+                                    }
+                                });
+                            });
+
+                            document.addEventListener('mouseup', () => {
+                                checkWord();
+                                selectedCells.forEach(cell => cell.classList.remove('highlight'));
+                                selectedCells = [];
+                            });
+                        }
+
+                        function checkWord() {
+                            const word = selectedCells.map(cell => cell.textContent).join('');
+                            validWords.forEach(validWord => {
+                                if (validWord === word) {
+                                    selectedCells.forEach(cell => cell.classList.add('found'));
+                                    document.getElementById(`word${validWords.indexOf(validWord)}`).classList.add('found-word');
+                                }
+                            });
+                        }
+
+                        // Função para reiniciar o jogo
+                        function restartGame() {
+                            grid = Array.from({length: gridSize}, () => Array(gridSize).fill(''));
+                            validWords = getRandomWords(allWords, 5);
+                            shuffleWords();
+                            fillEmptyCells();
+                            drawGrid();
+                            displayWords();
+                            handleCellSelection();
+                        }
+
+                        // Inicia o jogo
+                        restartGame();
+
+                    </script>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

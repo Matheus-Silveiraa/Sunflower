@@ -1,0 +1,174 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: #222;
+  }
+
+  .container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .form-container {
+    width: 600px;
+    margin: 0 auto;
+    padding: 50px;
+    background-color: #4E3121;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    color: white;
+    
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 36px;
+    color: #b38bff;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  label {
+    margin-bottom: 10px;
+    font-size: 18px;
+  }
+
+  input {
+    padding: 12px;
+    border: none;
+    border-radius: 50px;
+    margin-bottom: 20px;
+    font-size: 16px;
+    color: black;
+    background-color: white;
+
+  }
+
+  button {
+    padding: 10px;
+    background-color: #321505;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: background-color 0.2s ease-in-out;
+  }
+
+
+  button:hover {
+    background-color: 	#321510;
+    color: white;
+    border-radius: 20px;
+  }
+
+  a {
+    text-decoration: none;
+    color: green;
+    font-size: 18px;
+    transition: color 0.2s ease-in-out;
+  }
+
+  a:hover {
+    color: darkgreen;
+  }
+
+  p {
+    text-align: center;
+    margin: 8px;
+  }
+
+  ul {
+    list-style-type: none;
+    margin: auto;
+    padding: auto;
+    overflow: hidden;
+    background-color: transparent;
+  }
+  
+  li {
+    float: left;
+  }
+  
+  li a {
+    font-family: "Lexend Exa", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    
+  }
+  
+
+  li a:hover {
+    background-color: #111;
+    
+  }
+
+
+  .searchbar {
+    float: left;
+    overflow: auto;
+    background-color: transparent;
+  }
+  
+  
+  .searchbar input[type=text] {
+    float: right;
+    padding: 6px;
+    margin-top: 8px;
+    margin-right: 16px;
+    border: none;
+    font-size: 17px;
+    background-color: rgba(211, 211, 211, 0.438) ;
+    color: white;
+  }
+  ::placeholder{
+    color: white;
+  }
+  
+
+    .searchbar input[type=text] {
+      border: 3px solid white;  
+      color: white;
+    }
+
+    
+    
+
+.user {
+    box-align: right;
+    display: inline-block;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+
+    object-fit: cover;
+    }
+
+.logo {
+float: left;
+display: block;
+height: auto;
+width: 100px;
+}
+
+.div_center{
+  display: flex;
+  justify-content: center;
+  margin-right: 20px;
+}

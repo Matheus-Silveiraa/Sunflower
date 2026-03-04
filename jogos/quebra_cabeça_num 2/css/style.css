@@ -1,0 +1,194 @@
+*{
+	padding: 0;
+	margin: 0;
+	border: 0;
+}
+
+body{
+	background-color: #fadab0;
+}
+
+.panel{
+	width: 550px;
+	height: 550px;
+	border-radius: 5px;
+}
+
+.modal{
+	position: absolute;
+	top: -1px;
+	left: -1px;
+	transition: opacity 0.5s;
+}
+
+#container{
+	position: relative;
+	margin: 50px auto;
+	background-color: #086434;
+	border: outset;
+	box-shadow: 2px 2px 5px rgba(0,0,0,1);
+	margin-top: 85px ;
+	
+}
+
+#startPanel{
+	background: url('../imagem/comeco.jpeg');
+	z-index: 5;
+	visibility: none;
+	opacity: 1;
+}
+
+#overPanel{
+	background: url('../imagem/win.jpeg');
+	z-index: -5;
+	opacity: 0;
+}
+
+.btn{
+	width: 150px;
+	height: 150px;
+	position: absolute;
+	border-radius: 10px;
+	transition: left .5s, top .5s;
+}
+
+.btn:hover{
+	border: inset;
+	border-radius: 15px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.info-box {
+    
+	background-color: #ffffff;
+	width: 30%;
+	padding: 20px;
+	text-align: center;
+	border-radius: 10px;
+	height: 750px;
+	width: 750px;
+	border: 3px solid #333;
+    border-radius: 25px;
+	
+}
+
+
+.info-section {
+	display: flex;
+	justify-content: space-around;
+	padding: 40px 20px;
+	margin-top: 60px;
+}
+
+
+
+
+
+
+
+
+
+
+.Navbar {
+	font-family: "Nunito", sans-serif;
+	color: white;
+	background-color: blue;
+}
+
+#nome-logo {
+	font-family: "Nunito", sans-serif;
+	color: #4C1908;
+	margin-top: 10px;
+	font-size: 40px;
+	margin-left: 95px;
+	margin-right: 300px;
+	font-weight: none;
+}
+
+header {
+	display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    height: 120px;
+    background-color: whitesmoke;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    margin: 0;
+}
+
+li {
+	float: left;
+}
+
+#logo {
+	position: absolute;
+	left: 20px;
+	display: absolute;
+	align-items: center;
+	margin-bottom: 13px;
+}
+
+#logo img {
+	height: 75px;
+	margin-top: 16px;
+	width: 80px;
+}
+
+.user {
+	margin-top: 20px;
+	margin-left: 300px;
+}
+
+header ul {
+    list-style: none;
+    margin: 0;
+    display: flex;
+    align-items: center;
+	margin-top: 2px;
+	margin-left: -5px;
+
+}
+header ul li {
+	margin-right: 20px;
+}
+
+header ul li a {
+	font-family: "Nunito", sans-serif;
+	font-optical-sizing: auto;
+	font-style: normal;
+	font-size: 19px;
+	display: block;
+	color: #4C1908;
+	text-align: center;
+	padding: 27px 40px;
+	text-decoration: none;
+}
+
+header ul li img {
+	margin-top: 20px;
+}
+
+header ul .usuario a {
+	margin-left: 20px;
+}
+
+header ul li img.user {
+	height: 40px;
+	margin-top: 20px;
+}

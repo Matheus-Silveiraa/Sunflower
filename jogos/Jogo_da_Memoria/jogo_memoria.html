@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da Memória</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+        rel="stylesheet">
+    <meta name="viewport"
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <link href="img/Logo Sunflower sem bg.png" rel="icon">
+</head>
+<style>
+    a {
+        color: white;
+    }
+
+    /* Configuração do container principal */
+    #container {
+        display: flex;
+        align-items: flex-start;
+        margin-top: 100px;
+    }
+
+    /* Estilo para a área do tabuleiro */
+    #board {
+        width: 70%;
+        /* Ajuste conforme necessário */
+        padding: 10px;
+        margin-right: 20px;
+        margin-top: -88px;
+    }
+
+    /* Estilo para a seção de informações */
+    #info {
+        width: 30%;
+        /* Ajuste conforme necessário */
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: -100px;
+    }
+</style>
+
+
+<body>
+    <header>
+        <div>
+            <ul>
+                <div class="logo" id="logo">
+                    <img src="img/logosunflower.png" class="logo" alt="Logo Sunflower">
+                </div>
+                <li id="nome-logo">Sunfl❀wer</li>
+                <li><a href="/home.php"><strong>Home</strong></a></li>
+                <li><a href="/atividades.php"><strong>Atividades</strong></a></li>
+                <li class="usuario"><a href=""><img src="img/chat-icon.png" width="27px"></a></li>
+                <li><img src="img/user.png" class="user"></li>
+            </ul>
+        </div>
+    </header>
+</body>
+
+<div id="bordinha" class="border">
+
+    <body>
+
+        <div id="container">
+            <div id="board">
+                <!-- Tabuleiro do jogo -->
+            </div>
+            <div id="info">
+
+                <h1 id="title">Jogo da Memória</h1>
+                <p id="moves">Movimentos: 0</p>
+                <button id="resetButton" style="display: none;">Jogar Novamente</button>
+            </div>
+        </div>
+        <script src="js.js"></script>
+    </body>
+</div>
+
+</html>

@@ -1,0 +1,78 @@
+/*ESSA PAGINA É O MOLDE PRAS PROXIMAS, NAO É A PAGINA DE LOGIN, A PAGINA DE LOGIN NAO PRECISA DE NAV BAR!!!!*/
+
+
+ul {
+    list-style-type: none;
+    margin: auto;
+    padding: auto;
+    overflow: hidden;
+    background-color: transparent;
+  }
+  
+
+  
+  li a {
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    font-size: 19px;
+    display: block;
+    color: #4C1908;
+    text-align: center;
+    padding: 27px 40px;
+    text-decoration: none;
+    
+  }
+  
+
+  li a:hover {
+    text-decoration: underline;
+  }
+
+
+  .searchbar {
+    float: left;
+    overflow: auto;
+    background-color: transparent;
+  }
+  
+  
+  .searchbar input[type=text] {
+    float: right;
+    padding: 6px;
+    margin-top: 8px;
+    margin-right: 16px;
+    border: none;
+    font-size: 17px;
+    background-color: rgba(211, 211, 211, 0.438) ;
+    color: black;
+  }
+  ::placeholder{
+    color: white;
+  }
+  
+
+    .searchbar input[type=text] {
+      border: 3px solid white;  
+      color: white;
+    }
+
+    
+    
+
+.user {
+    box-align: right;
+    display: inline-block;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+
+    object-fit: cover;
+    }
+
+.logo {
+float: left;
+display: block;
+height: auto;
+width: 100px;
+}
